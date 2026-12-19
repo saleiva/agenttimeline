@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agenttimeline": {
+      "type": "http",
+      "url": "https://YOUR-AGENTTIMELINE-HOST/mcp/YOUR_INGEST_TOKEN?actor=YOUR_NAME"
+    }
+  }
+}

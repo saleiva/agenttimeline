@@ -1,0 +1,8 @@
+[
+  { "event": "PreToolUse", "session_id": "replay-fork", "tool_name": "Skill", "tool_use_id": "toolu_k_1", "skill": "enrich-records" },
+  { "event": "PreToolUse", "session_id": "replay-fork", "agent_id": "agent_7", "agent_type": "enrich-records", "tool_name": "Skill", "tool_use_id": "toolu_k_2", "skill": "chart-builder", "delay_ms": 2000 },
+  { "event": "SubagentStop", "session_id": "replay-fork", "agent_id": "agent_7", "agent_type": "enrich-records", "last_assistant_message": "Updated 14 records.", "delay_ms": 6000 },
+  { "event": "PreToolUse", "session_id": "replay-fork", "tool_name": "Skill", "tool_use_id": "toolu_k_3", "skill": "sync-calendar", "delay_ms": 1000 },
+  { "outcome": { "skill": "sync-calendar", "session_id": "replay-fork", "status": "failed", "summary": "Calendar API token expired" }, "event": "outcome", "delay_ms": 3000 },
+  { "event": "Stop", "session_id": "replay-fork", "delay_ms": 1000 }
+]

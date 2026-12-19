@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+coverage
+*.tsbuildinfo
+.env
+.env.local
+.env*.local
+test-results
+playwright-report
+.vercel
+supabase/.temp
+supabase/.branches
+next-env.d.ts

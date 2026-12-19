@@ -1,0 +1,10 @@
+{
+  "name": "agenttimeline-reporter",
+  "version": "0.1.0",
+  "description": "Reports every skill run in Claude Code and Cowork to an agenttimeline server, with no change to the skills.",
+  "author": { "name": "agenttimeline contributors" },
+  "homepage": "https://github.com/saleiva/agenttimeline",
+  "repository": "https://github.com/saleiva/agenttimeline",
+  "license": "MIT",
+  "keywords": ["timeline", "observability", "skills", "hooks"]
+}

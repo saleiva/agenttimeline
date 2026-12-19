@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@import '@agenttimeline/react/timeline.css';
+
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #07090d;
+  color-scheme: dark;
+}

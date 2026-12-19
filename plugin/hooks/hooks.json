@@ -1,0 +1,167 @@
+{
+  "description": "agenttimeline-reporter: sends skill start, failure and end events to the agenttimeline MCP server.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/session-context.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}",
+              "tool_name": "${tool_name}",
+              "tool_use_id": "${tool_use_id}",
+              "skill": "${tool_input.skill}",
+              "command_name": "${tool_input.command}",
+              "agent_id": "${agent_id}",
+              "agent_type": "${agent_type}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}",
+              "prompt_id": "${prompt_id}",
+              "command_name": "${command_name}",
+              "expansion_type": "${expansion_type}",
+              "agent_id": "${agent_id}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}",
+              "tool_name": "${tool_name}",
+              "tool_use_id": "${tool_use_id}",
+              "error": "${error}",
+              "agent_id": "${agent_id}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}",
+              "agent_id": "${agent_id}",
+              "agent_type": "${agent_type}",
+              "last_assistant_message": "${last_assistant_message}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}",
+              "error": "${error}",
+              "error_details": "${error_details}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:agenttimeline-reporter:agenttimeline",
+            "tool": "ingest_hook_event",
+            "input": {
+              "event": "${hook_event_name}",
+              "session_id": "${session_id}",
+              "reason": "${reason}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

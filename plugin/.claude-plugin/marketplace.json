@@ -1,0 +1,11 @@
+{
+  "name": "agenttimeline",
+  "owner": { "name": "agenttimeline contributors" },
+  "plugins": [
+    {
+      "name": "agenttimeline-reporter",
+      "source": "./",
+      "description": "Reports every skill run to an agenttimeline server."
+    }
+  ]
+}

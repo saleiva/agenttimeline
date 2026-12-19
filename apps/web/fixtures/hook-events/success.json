@@ -1,0 +1,6 @@
+[
+  { "event": "PreToolUse", "session_id": "replay-ok", "tool_name": "Skill", "tool_use_id": "toolu_ok_1", "skill": "research-brief", "cwd": "/home/demo/acme-app" },
+  { "event": "PreToolUse", "session_id": "replay-ok", "tool_name": "Skill", "tool_use_id": "toolu_ok_2", "skill": "web-search", "cwd": "/home/demo/acme-app", "delay_ms": 3000 },
+  { "event": "PostToolUseFailure", "session_id": "replay-ok", "tool_name": "WebFetch", "tool_use_id": "toolu_ok_3", "error": "HTTP 503", "delay_ms": 3000 },
+  { "event": "Stop", "session_id": "replay-ok", "last_assistant_message": "Here is the brief.", "delay_ms": 8000 }
+]

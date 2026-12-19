@@ -1,0 +1,5 @@
+[
+  { "event": "UserPromptExpansion", "session_id": "replay-int", "prompt_id": "prompt_1", "command_name": "draft-reply", "expansion_type": "slash_command" },
+  { "event": "Interrupt", "session_id": "replay-int", "delay_ms": 7000 },
+  { "event": "SessionEnd", "session_id": "replay-int", "reason": "prompt_input_exit", "delay_ms": 1000 }
+]

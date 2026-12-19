@@ -1,0 +1,10 @@
+# Minimal Supabase CLI config for local development (`supabase start`).
+# Every key left out uses the CLI's default.
+project_id = "agenttimeline"
+
+[db]
+port = 54322
+major_version = 16
+
+[db.seed]
+enabled = false
