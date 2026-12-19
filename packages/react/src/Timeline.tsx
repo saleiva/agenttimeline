@@ -127,7 +127,10 @@ export function Timeline({ tasks, now, from, loading, error, onNeedHistory, clas
     const left = Math.floor(el.scrollLeft / quantum) * quantum;
     setWin((w) => (w.left === left && w.width === el.clientWidth ? w : { left, width: el.clientWidth }));
     if (el.scrollLeft < 400 && el.scrollWidth > el.clientWidth) onNeedHistory?.();
-    setHover((h) => (h && h.source === 'mouse' ? null : h));
+    // Close a mouse card when the person scrolls, not when live follow moves the view.
+    if (lastSet.current == null || Math.abs(el.scrollLeft - lastSet.current) > 2) {
+      setHover((h) => (h && h.source === 'mouse' ? null : h));
+    }
   }, [onNeedHistory]);
   useEffect(() => {
     onScroll();

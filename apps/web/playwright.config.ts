@@ -9,6 +9,6 @@ export default defineConfig({
     command: 'pnpm exec next start -p 3100',
     url: 'http://localhost:3100',
     reuseExistingServer: false,
-    env: { DATABASE_URL: '', VIEWER_PASSWORD: '' },
+    env: { DATABASE_URL: '' },
   },
 });

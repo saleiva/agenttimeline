@@ -52,7 +52,6 @@ localhost: use a tunnel or a Vercel preview deploy.
    | --- | --- |
    | `DATABASE_URL` | Supabase **transaction pooler** string (port 6543). The app turns prepared statements off for it. |
    | `INGEST_TOKEN` | A long random secret. The MCP URL is `/mcp/<INGEST_TOKEN>`. |
-   | `VIEWER_PASSWORD` | Optional, recommended: protects the viewer and `GET /api/tasks` with HTTP Basic auth. |
    | `IGNORE_SKILLS` | Optional: comma-separated skill names that ingest drops. |
    | `ORPHAN_TIMEOUT_MINUTES` | Optional: running tasks older than this close as orphaned. Default 120. |
 

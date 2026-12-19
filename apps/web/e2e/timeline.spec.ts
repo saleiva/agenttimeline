@@ -19,9 +19,22 @@ test('opens at the newest tasks and follows the clock', async ({ page }) => {
 });
 
 test('shows a hover card with task details', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const bar = page.locator('.at-bar--succeeded').last();
-  await bar.hover();
+  await page.locator('.at-bar').first().waitFor();
+  await page.waitForTimeout(300);
+  // the centre of a bar that is on screen and clear of the zoom control
+  const point = await page.evaluate(() => {
+    for (const b of document.querySelectorAll<HTMLElement>('.at-bar')) {
+      const r = b.getBoundingClientRect();
+      const x = Math.min(r.left + 10, r.right - 4);
+      const y = r.top + r.height / 2;
+      if (x > 20 && x < innerWidth - 20 && y > 40 && y < innerHeight - 140) return { x, y };
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.move(point!.x, point!.y);
   await expect(page.locator('.at-card')).toBeVisible();
   await expect(page.locator('.at-card')).toContainText('duration');
 });
